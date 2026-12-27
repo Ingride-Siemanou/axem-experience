@@ -1,0 +1,704 @@
+/* =========================================
+   AXEM IA — DIAGNOSTIC
+   Styles isolés pour ne pas modifier le site
+========================================= */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,20,1;9..144,500,20,1;9..144,600,20,1&family=Instrument+Sans:wght@400;500;600;700&display=swap");
+
+.axem-diagnostic {
+  --blue: #2349FF;
+  --cream: #FAF6EA;
+  --ink: #0B0D12;
+  --muted: #77766F;
+  --line: rgba(11, 13, 18, 0.15);
+  --font-title: "Fraunces", Georgia, serif;
+  --font-body: "Instrument Sans", Arial, sans-serif;
+}
+.axem-diagnostic {
+  --diag-blue: #2349ff;
+  --diag-cream: #faf6ea;
+  --diag-ink: #0b0d12;
+  --diag-white: #ffffff;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 110px 7%;
+  background: var(--diag-cream);
+  color: var(--diag-ink);
+  font-family: "Instrument Sans", sans-serif;
+}
+
+.axem-diagnostic * {
+  box-sizing: border-box;
+}
+
+.axem-diagnostic button,
+.axem-diagnostic a {
+  font: inherit;
+}
+
+.axem-diagnostic button {
+  cursor: pointer;
+}
+
+.axem-diagnostic button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.diagnostic-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.diagnostic-home {
+  position: relative;
+}
+
+.diagnostic-eyebrow,
+.diagnostic-result-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  color: var(--diag-blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.diagnostic-home-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.diagnostic-home h2,
+.diagnostic-question h2,
+.diagnostic-result-content h2 {
+  margin: 0;
+  color: var(--diag-ink);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.diagnostic-home h2 em,
+.diagnostic-result-content h2 em {
+  color: var(--diag-blue);
+  font-weight: 400;
+}
+
+.diagnostic-intro {
+  max-width: 580px;
+  margin: 27px 0;
+  color: #62636b;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.diagnostic-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 30px 0;
+}
+
+.diagnostic-benefits div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--diag-ink);
+  font-size: 14px;
+}
+
+.diagnostic-benefits svg {
+  color: var(--diag-blue);
+  flex-shrink: 0;
+}
+
+.diagnostic-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 56px;
+  padding: 0 25px;
+  border: 1px solid var(--diag-blue);
+  border-radius: 3px;
+  background: var(--diag-blue);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.diagnostic-primary:hover:not(:disabled) {
+  transform: translateY(-3px);
+  background: #1737d5;
+  box-shadow: 0 12px 25px rgba(35, 73, 255, 0.17);
+}
+
+.diagnostic-duration {
+  display: block;
+  margin-top: 15px;
+  color: #777780;
+  font-size: 12px;
+}
+
+/* =========================================
+   ILLUSTRATION
+========================================= */
+
+.diagnostic-illustration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 390px;
+}
+
+.diagnostic-illustration::before,
+.diagnostic-illustration::after {
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border: 1px solid rgba(35, 73, 255, 0.16);
+  border-radius: 50%;
+  content: "";
+}
+
+.diagnostic-illustration::after {
+  width: 370px;
+  height: 370px;
+  border-style: dashed;
+  animation: diagnostic-rotate 35s linear infinite;
+}
+
+.diagnostic-illustration-circle {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 205px;
+  height: 205px;
+  border-radius: 50%;
+  background: var(--diag-blue);
+  color: white;
+  box-shadow: 0 25px 70px rgba(35, 73, 255, 0.22);
+  animation: diagnostic-float 5s ease-in-out infinite;
+}
+
+.diagnostic-floating-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 16px;
+  border: 1px solid rgba(11, 13, 18, 0.07);
+  border-radius: 5px;
+  background: white;
+  box-shadow: 0 12px 35px rgba(11, 13, 18, 0.08);
+  color: var(--diag-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.diagnostic-floating-card svg {
+  color: var(--diag-blue);
+}
+
+.card-one {
+  top: 9%;
+  left: 3%;
+}
+
+.card-two {
+  top: 45%;
+  right: -2%;
+}
+
+.card-three {
+  bottom: 8%;
+  left: 12%;
+}
+
+/* =========================================
+   QUESTIONNAIRE
+========================================= */
+
+.diagnostic-quiz {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 45px;
+  border: 1px solid rgba(11, 13, 18, 0.08);
+  background: white;
+  box-shadow: 0 25px 80px rgba(11, 13, 18, 0.045);
+  animation: diagnostic-appear 0.5s ease both;
+}
+
+.diagnostic-quiz-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #777780;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.diagnostic-progress {
+  width: 100%;
+  height: 4px;
+  margin: 22px 0 55px;
+  overflow: hidden;
+  background: #ececf0;
+}
+
+.diagnostic-progress-bar {
+  height: 100%;
+  background: var(--diag-blue);
+  transition: width 0.35s ease;
+}
+
+.diagnostic-category {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--diag-blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.diagnostic-question h2 {
+  max-width: 720px;
+  font-size: clamp(32px, 4vw, 46px);
+  letter-spacing: -1.2px;
+}
+
+.diagnostic-question > p {
+  margin: 18px 0 30px;
+  color: #777780;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.diagnostic-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diagnostic-answer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 70px;
+  padding: 15px 19px;
+  border: 1px solid #e8e8ec;
+  border-radius: 3px;
+  background: white;
+  color: var(--diag-ink);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.diagnostic-answer:hover {
+  transform: translateX(3px);
+  border-color: var(--diag-blue);
+}
+
+.answer-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid #dedee4;
+  border-radius: 50%;
+  color: #6d6d75;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.diagnostic-answer.selected {
+  border-color: var(--diag-blue);
+  background: rgba(35, 73, 255, 0.055);
+}
+
+.diagnostic-answer.selected .answer-letter {
+  border-color: var(--diag-blue);
+  background: var(--diag-blue);
+  color: white;
+}
+
+.answer-check {
+  display: flex;
+  margin-left: auto;
+  color: var(--diag-blue);
+  opacity: 0;
+}
+
+.diagnostic-answer.selected .answer-check {
+  opacity: 1;
+}
+
+.diagnostic-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid #eeeeef;
+}
+
+.diagnostic-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: #666770;
+  font-size: 13px;
+}
+
+.diagnostic-back:hover:not(:disabled) {
+  color: var(--diag-blue);
+}
+
+/* =========================================
+   RÉSULTATS
+========================================= */
+
+.diagnostic-results {
+  animation: diagnostic-appear 0.6s ease both;
+}
+
+.diagnostic-result-layout {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 55px;
+  align-items: start;
+  padding: 45px;
+  border: 1px solid rgba(11, 13, 18, 0.08);
+  background: white;
+  box-shadow: 0 25px 80px rgba(11, 13, 18, 0.045);
+}
+
+.diagnostic-score {
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  background: var(--diag-ink);
+  color: white;
+}
+
+.diagnostic-score > span {
+  color: #b6b8c2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  line-height: 1.6;
+}
+
+.diagnostic-score strong {
+  margin: 22px 0;
+  color: white;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 76px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.diagnostic-score-track {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.diagnostic-score-track div {
+  height: 100%;
+  background: #6c88ff;
+  transition: width 0.8s ease;
+}
+
+.diagnostic-score small {
+  margin-top: 18px;
+  color: #aebeff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.diagnostic-result-content h2 {
+  font-size: clamp(32px, 4vw, 45px);
+}
+
+.diagnostic-result-content > p {
+  margin: 20px 0 30px;
+  color: #696a72;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.diagnostic-recommendations {
+  padding: 25px;
+  background: var(--diag-cream);
+}
+
+.diagnostic-recommendations h3 {
+  margin: 0 0 20px;
+  color: var(--diag-ink);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.diagnostic-recommendation {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 14px;
+  color: #50515a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.diagnostic-recommendation svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--diag-blue);
+}
+
+.diagnostic-contact {
+  margin-top: 27px;
+}
+
+.diagnostic-restart {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #666770;
+  font-size: 12px;
+}
+
+.diagnostic-restart:hover {
+  color: var(--diag-blue);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes diagnostic-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes diagnostic-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes diagnostic-appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLETTES
+========================================= */
+
+@media (max-width: 900px) {
+  .axem-diagnostic {
+    padding: 85px 5%;
+  }
+
+  .diagnostic-home-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .diagnostic-illustration {
+    min-height: 320px;
+  }
+
+  .diagnostic-result-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .diagnostic-score {
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   MOBILES
+========================================= */
+
+@media (max-width: 600px) {
+  .axem-diagnostic {
+    padding: 65px 20px;
+  }
+
+  .diagnostic-home h2 {
+    font-size: 43px;
+  }
+
+  .diagnostic-intro {
+    font-size: 14px;
+  }
+
+  .diagnostic-illustration {
+    min-height: 285px;
+    transform: scale(0.85);
+  }
+
+  .diagnostic-illustration::before {
+    width: 240px;
+    height: 240px;
+  }
+
+  .diagnostic-illustration::after {
+    width: 290px;
+    height: 290px;
+  }
+
+  .diagnostic-illustration-circle {
+    width: 160px;
+    height: 160px;
+  }
+
+  .diagnostic-floating-card {
+    padding: 10px;
+    font-size: 10px;
+  }
+
+  .card-one {
+    left: -3%;
+  }
+
+  .card-two {
+    right: -5%;
+  }
+
+  .diagnostic-quiz {
+    padding: 25px 18px;
+  }
+
+  .diagnostic-quiz-top {
+    font-size: 9px;
+  }
+
+  .diagnostic-progress {
+    margin: 18px 0 35px;
+  }
+
+  .diagnostic-question h2 {
+    font-size: 32px;
+  }
+
+  .diagnostic-answer {
+    gap: 10px;
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .answer-letter {
+    width: 29px;
+    height: 29px;
+  }
+
+  .diagnostic-navigation {
+    align-items: stretch;
+  }
+
+  .diagnostic-navigation .diagnostic-primary {
+    min-height: 48px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+
+  .diagnostic-result-layout {
+    padding: 20px;
+  }
+
+  .diagnostic-score {
+    padding: 24px;
+  }
+
+  .diagnostic-score strong {
+    font-size: 62px;
+  }
+
+  .diagnostic-result-content h2 {
+    font-size: 34px;
+  }
+
+  .diagnostic-recommendations {
+    padding: 18px;
+  }
+
+  .diagnostic-primary {
+    min-height: 51px;
+    padding: 0 17px;
+    font-size: 12px;
+  }
+}
+
+/* Respect des préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  .axem-diagnostic *,
+  .axem-diagnostic *::before,
+  .axem-diagnostic *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -28,6 +28,7 @@ import {
   Zap,
 } from "lucide-react";
 import "./App.css";
+import { DiagnosticIA } from "./DiagnosticIA";
 
 const LOGO_BLUE =
   "https://dossiers.axem-ia.fr/epreuve-chef-de-projet-ia/logo-axem-ia-bleu.png";
@@ -367,6 +368,7 @@ export default function App() {
           <a href="#usages" onClick={() => setMobileMenu(false)}>Cas d'usage</a>
           <a href="#methode" onClick={() => setMobileMenu(false)}>Méthode</a>
           <a href="#equipe" onClick={() => setMobileMenu(false)}>L'équipe</a>
+          <a href="#diagnostic" onClick={() => setMobileMenu(false)}>Diagnostic IA</a>
         </nav>
 
         <a className="header-button" href="#contact">
@@ -412,6 +414,9 @@ export default function App() {
                 </a>
                 <a className="simple-link" href="#approche">
                   Explorer <ArrowDown size={15} />
+                </a>
+                <a className="button-blue" href="#diagnostic">
+                  Faire mon diagnostic IA <BrainCircuit size={17} />
                 </a>
               </div>
             </Reveal>
@@ -862,6 +867,9 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* DIAGNOSTIC IA */}
+        <DiagnosticIA />
 
         {/* CONTACT */}
         <section className="contact-section section-blue" id="contact">
